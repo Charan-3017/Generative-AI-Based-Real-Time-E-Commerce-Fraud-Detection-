@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="content">
+    <section class="intro">
+        <h2>Welcome to Ecommerce Fraud Detection</h2>
+        <p>Our advanced system leverages cutting-edge machine learning and real-time analytics to safeguard online transactions from fraudulent activities. Designed to protect businesses and customers, we ensure secure, seamless, and trustworthy ecommerce experiences.</p>
+    </section>
+    <section class="features">
+        <h3>Key Features</h3>
+        <ul>
+            <li><strong>Real-Time Transaction Monitoring</strong>: Instantly detect suspicious patterns using AI-driven algorithms.</li>
+            <li><strong>Behavioral Analysis</strong>: Analyze user behavior to identify anomalies and prevent account takeovers.</li>
+            <li><strong>Automated Fraud Alerts</strong>: Receive immediate notifications for potential fraud with detailed insights.</li>
+            <li><strong>Secure Admin Dashboard</strong>: Manage and review flagged transactions with a user-friendly interface.</li>
+            <li><strong>Scalable Architecture</strong>: Built to handle high transaction volumes for small and large ecommerce platforms.</li>
+        </ul>
+    </section>
+    <section class="call-to-action">
+        <h3>Get Started</h3>
+        <p>Protect your ecommerce platform today. <a href="{% url 'register' %}" class="neon-btn">Register Now</a> or <a href="{% url 'UserLoginCheck' %}" class="neon-btn">Log In</a> to explore our fraud detection tools.</p>
+    </section>
+</div>
+
+<style>
+    .content {
+        padding: 1.8rem;
+        background: rgba(95, 30, 171, 0.24);
+        border-radius: 16px;
+        border: 1px solid rgba(227, 143, 255, 0.38);
+        box-shadow: 0 10px 28px rgba(81, 31, 149, 0.45);
+        margin-bottom: 2rem;
+        backdrop-filter: blur(8px);
+    }
+    .intro h2 {
+        color: #fbe7ff;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        text-shadow: 0 0 8px rgba(214, 132, 255, 0.85);
+    }
+    .intro p, .call-to-action p {
+        font-size: 1.1rem;
+        color: #d5c9ff;
+        margin-bottom: 1.2rem;
+    }
+    .features h3, .call-to-action h3 {
+        color: #e5c9ff;
+        font-size: 1.55rem;
+        margin-bottom: 0.85rem;
+    }
+    .features ul {
+        list-style: none;
+        padding: 0;
+    }
+    .features ul li {
+        font-size: 1rem;
+        color: #ece5ff;
+        margin-bottom: 0.8rem;
+        position: relative;
+        padding-left: 1.6rem;
+    }
+    .features ul li:before {
+        content: '✨';
+        position: absolute;
+        left: 0;
+        color: #c79bff;
+    }
+    .neon-btn {
+        display: inline-block;
+        padding: 0.72rem 1.3rem;
+        background: linear-gradient(120deg, rgba(206, 91, 255, 0.95), rgba(87, 31, 175, 0.95));
+        color: #fff;
+        border-radius: 10px;
+        border: 1px solid rgba(244, 165, 255, 0.7);
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 0 20px rgba(204, 81, 255, 0.9);
+        transition: all 0.25s ease;
+    }
+    .neon-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 26px rgba(240, 152, 255, 1);
+    }
+    @media (max-width: 768px) {
+        .content {
+            padding: 1.2rem;
+        }
+        .intro h2 {
+            font-size: 1.8rem;
+        }
+        .features h3, .call-to-action h3 {
+            font-size: 1.35rem;
+        }
+        .intro p, .call-to-action p {
+            font-size: 1rem;
+        }
+        .features ul li {
+            font-size: 0.95rem;
+        }
+    }
+    @media (max-width: 480px) {
+        .intro h2 {
+            font-size: 1.5rem;
+        }
+        .features ul li {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce Fraud Detection</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            min-height: 100%;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: radial-gradient(circle at 0% 10%, #6f1d90 0%, #140f2e 45%, #080612 100%);
+            color: #f6f2ff;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(134, 80, 230, 0.25), transparent 45%), radial-gradient(circle at 80% 70%, rgba(98, 30, 170, 0.25), transparent 45%);
+            opacity: 0.35;
+            z-index: -2;
+            pointer-events: none;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+            opacity: 0.08;
+            z-index: -1;
+            pointer-events: none;
+        }
+        header {
+            background: rgba(68, 24, 104, 0.52);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 30px rgba(95, 27, 165, 0.45);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.3rem 2.2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .navbar h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #e9e1ff;
+            text-shadow: 0 0 20px rgba(163, 73, 229, 0.7);
+        }
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+        }
+        .navbar ul li a {
+            color: #ecf1ff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.03rem;
+            padding: 0.55rem 1rem;
+            border-radius: 12px;
+            transition: all 0.25s ease;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(109, 46, 170, 0.22);
+        }
+        .navbar ul li a:hover {
+            background-color: rgba(178, 120, 255, 0.3);
+            color: #fff;
+            box-shadow: 0 0 18px rgba(188, 126, 255, 0.8);
+        }
+        .navbar ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0.15rem;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #c383ff;
+            transition: all 0.2s ease;
+            transform: translateX(-50%);
+        }
+        .navbar ul li a:hover::after {
+            width: 70%;
+        }
+        .hero-text {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.75rem;
+            background: rgba(75, 18, 138, 0.35);
+            border-left: 3px solid #cb7dff;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(65, 22, 126, 0.45);
+        }
+        .hero-text p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: #e8e0ff;
+            letter-spacing: 0.6px;
+            text-shadow: 0 0 8px rgba(212, 160, 255, 0.35);
+        }
+        .container {
+            max-width: 1120px;
+            margin: 1.6rem auto 1.8rem;
+            padding: 1.5rem;
+            flex: 1;
+            background: rgba(24, 8, 42, 0.55);
+            border-radius: 18px;
+            border: 1px solid rgba(171, 115, 246, 0.25);
+            box-shadow: 0 10px 30px rgba(34, 12, 79, 0.45);
+            backdrop-filter: blur(10px);
+        }
+        .glass-card {
+            background: rgba(90, 38, 160, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(99, 46, 191, 0.35);
+            padding: 1.2rem;
+            backdrop-filter: blur(8px);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 34px rgba(120, 64, 220, 0.48);
+        }
+        .neon-btn {
+            display: inline-block;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.7rem 1.35rem;
+            border: 1px solid rgba(234, 164, 255, 0.55);
+            border-radius: 10px;
+            background: linear-gradient(120deg, rgba(181, 103, 255, 0.95), rgba(102, 45, 188, 0.95));
+            text-decoration: none;
+            box-shadow: 0 0 18px rgba(167, 88, 249, 0.75), inset 0 0 6px rgba(255,255,255,0.15);
+            transition: all 0.25s ease;
+        }
+        .neon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 24px rgba(191, 110, 255, 0.95), inset 0 0 8px rgba(255,255,255,0.22);
+        }
+        footer {
+            text-align: center;
+            padding: 1.3rem 0;
+            background: rgba(36, 12, 60, 0.7);
+            color: #d2c8ff;
+            border-top: 1px solid rgba(227,170,255,0.25);
+            width: 100%;
+            margin-top: auto;
+        }
+        footer p {
+            font-size: 0.93rem;
+            font-weight: 300;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            .navbar h1 {
+                font-size: 1.85rem;
+            }
+            .navbar ul {
+                flex-direction: column;
+                gap: 0.9rem;
+                margin-top: 1rem;
+            }
+            .navbar ul li a {
+                font-size: 1rem;
+            }
+            .hero-text p {
+                font-size: 1.08rem;
+            }
+            .container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .navbar h1 {
+                font-size: 1.45rem;
+            }
+            .hero-text p {
+                font-size: 0.97rem;
+            }
+            .container {
+                margin: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <h1>Ecommerce Fraud Detection</h1>
+            <ul>
+                <li><a href="{% url 'base' %}">Home</a></li>
+                <li><a href="{% url 'UserLoginCheck' %}">User Login</a></li>
+                <li><a href="{% url 'register' %}">User Register</a></li>
+                <li><a href="{% url 'AdminLoginCheck' %}">Admin</a></li>
+            </ul>
+        </div>
+        <div class="hero-text">
+            <p>Protecting Online Transactions with Advanced Fraud Detection</p>
+        </div>
+    </header>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>© 2025 Ecommerce Fraud Detection System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

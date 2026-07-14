@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .registration-wrapper {
+        max-width: 640px;
+        margin: 2rem auto;
+        background: rgba(98, 30, 163, 0.34);
+        border: 1px solid rgba(227, 145, 255, 0.45);
+        border-radius: 14px;
+        box-shadow: 0 14px 26px rgba(103, 43, 195, 0.5);
+        backdrop-filter: blur(8px);
+        padding: 1.9rem;
+    }
+
+    .registration-form h1 {
+        text-align: center;
+        color: #fff;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 0 14px rgba(211, 121, 254, 0.84);
+    }
+
+    .registration-form label {
+        display: block;
+        margin-bottom: 0.45rem;
+        font-weight: 600;
+        color: #dbc7ff;
+    }
+
+    .registration-form input, .registration-form select, .registration-form textarea {
+        width: 100%;
+        padding: 0.72rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(195, 148, 255, 0.55);
+        border-radius: 8px;
+        box-sizing: border-box;
+        background: rgba(255,255,255,0.12);
+        color: #fff;
+    }
+
+    .registration-form input:focus, .registration-form select:focus, .registration-form textarea:focus {
+        outline: none;
+        border-color: #e4b3ff;
+        box-shadow: 0 0 8px rgba(238, 158, 255, 0.65);
+    }
+
+    .registration-form button {
+        width: 100%;
+        padding: 0.75rem;
+        background: linear-gradient(110deg, rgba(215, 76, 255, 0.92), rgba(116, 51, 210, 0.92));
+        color: #fff;
+        border: 1px solid rgba(233, 141, 255, 0.75);
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 0 16px rgba(213, 103, 255, 0.9);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .registration-form button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 0 22px rgba(230, 132, 255, 1);
+    }
+
+    .text-danger {
+        color: #ff9ebd;
+        text-align: center;
+        margin-top: 1rem;
+    }
+</style>
+
+<div class="registration-wrapper">
+  <form action="{% url 'register' %}" method="POST" class="registration-form">
+    <h1>User Registration</h1>
+    {% csrf_token %}
+
+    <label for="name">User Name</label>
+    {{ form.name }}
+
+    <label for="loginid">Login ID</label>
+    {{ form.loginid }}
+
+    <label for="password">Password</label>
+    {{ form.password }}
+
+    <label for="mobile">Mobile</label>
+    {{ form.mobile }}
+
+    <label for="email">Email</label>
+    {{ form.email }}
+
+    <label for="locality">Locality</label>
+    {{ form.locality }}
+
+    <label for="address">Address</label>
+    {{ form.address }}
+
+    <label for="city">City</label>
+    {{ form.city }}
+
+    <label for="state">State</label>
+    {{ form.state }}
+
+    {{ form.status }}
+
+    <button type="submit">Register</button>
+
+    {% if messages %}
+    <div class="text-danger">
+      {% for message in messages %}
+        {{ message }}<br>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

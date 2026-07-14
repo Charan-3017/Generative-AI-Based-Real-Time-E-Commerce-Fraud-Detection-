@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .login-wrapper {
+        max-width: 450px;
+        margin: 2rem auto;
+        background: rgba(100, 33, 163, 0.35);
+        border: 1px solid rgba(235, 144, 255, 0.4);
+        border-radius: 14px;
+        box-shadow: 0 12px 22px rgba(124, 51, 210, 0.54);
+        backdrop-filter: blur(8px);
+        padding: 1.8rem;
+    }
+
+    .login-form h1 {
+        text-align: center;
+        color: #f8f2ff;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 0 16px rgba(215, 121, 255, 0.85);
+    }
+
+    .login-form label {
+        display: block;
+        margin-bottom: 0.45rem;
+        font-weight: 600;
+        color: #d7c4ff;
+    }
+
+    .login-form input {
+        width: 100%;
+        padding: 0.72rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(200, 153, 255, 0.5);
+        border-radius: 8px;
+        box-sizing: border-box;
+        background: rgba(255,255,255,0.12);
+        color: #fff;
+    }
+
+    .login-form input:focus {
+        outline: none;
+        border-color: #d8a2ff;
+        box-shadow: 0 0 10px rgba(218, 143, 255, 0.65);
+    }
+
+    .login-form button {
+        width: 100%;
+        padding: 0.75rem;
+        background: linear-gradient(110deg, rgba(175, 54, 254, 0.95), rgba(110, 24, 176, 0.95));
+        color: #fff;
+        border: 1px solid rgba(232, 137, 255, 0.7);
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 0 16px rgba(206, 108, 255, 0.9);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .login-form button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 0 24px rgba(226, 141, 255, 1);
+    }
+
+    .text-danger {
+        color: #ff9ebd;
+        text-align: center;
+        margin-top: 1rem;
+    }
+</style>
+
+<div class="login-wrapper">
+    <form method="POST" action="{% url 'AdminLoginCheck' %}" class="login-form">
+        <h1>Admin Login</h1>
+        {% csrf_token %}
+
+        <label for="loginid">Admin ID</label>
+        <input type="text" name="loginid" id="loginid" required>
+
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required>
+
+        <button type="submit">Login</button>
+
+        {% if messages %}
+        <div class="text-danger">
+            {% for message in messages %}
+                {{ message }}<br>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}
